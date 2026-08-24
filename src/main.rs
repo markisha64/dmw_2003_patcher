@@ -347,6 +347,30 @@ fn app() -> Element {
                             },
                         }
                     }
+                    div { class: "left",
+                        checkbox::checkbox {
+                            label: "Fast Battle",
+                            tooltip: "Skips Some Battle Textboxes",
+                            id: "fast_battle_checkbox",
+                            checked: preset.fast_battle,
+                            disabled: false,
+                            onchange: move |x: bool| {
+                                preset_state.write().fast_battle = x;
+                            },
+                        }
+                    }
+                    div { class: "left",
+                        checkbox::checkbox {
+                            label: "Quest Log",
+                            tooltip: "Displays The Current Objective In The Pause Menu",
+                            id: "quest_log_checkbox",
+                            checked: preset.quest_log,
+                            disabled: false,
+                            onchange: move |x: bool| {
+                                preset_state.write().quest_log = x;
+                            },
+                        }
+                    }
                 }
             }
             div { class: "column",
@@ -625,6 +649,8 @@ async fn patch_cli(preset: &Preset, file_path: &PathBuf, filename: String) -> an
         .to_str()
         .context("Failed to_str conversion")?;
 
+    let (sector_offsets, file_sizes) = mkpsxiso::read_sector_table(rom_name).await?;
+
     for (cond, patch) in get_patches(&preset) {
         if cond {
             apply_patch(&patch, rom_name).await?;
@@ -633,6 +659,7 @@ async fn patch_cli(preset: &Preset, file_path: &PathBuf, filename: String) -> an
 
     create_dir_all(format!("patched/{}/{}", rom_name, filename)).await?;
 
+    mkpsxiso::fix_lba(rom_name, &sector_offsets, &file_sizes).await?;
     mkpsxiso::build(&rom_name, filename).await?;
 
     Ok(())

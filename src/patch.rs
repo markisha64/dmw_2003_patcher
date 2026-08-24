@@ -126,7 +126,13 @@ static RANDOM_ENCOUNTERS_DISABLE_PATCH: Lazy<PatchJSON> = Lazy::new(|| {
     .unwrap()
 });
 static FAST_TRAVEL_PATCH: Lazy<PatchJSON> = Lazy::new(|| {
-    serde_json::from_str(include_str!("../patches/fast_travel/patcher.json")).unwrap()
+    serde_json::from_str(include_str!("../patches/fast_travel/patch.json")).unwrap()
+});
+static FAST_BATTLE_PATCH: Lazy<PatchJSON> = Lazy::new(|| {
+    serde_json::from_str(include_str!("../patches/fast_battle/patch.json")).unwrap()
+});
+static QUEST_LOG_PATCH: Lazy<PatchJSON> = Lazy::new(|| {
+    serde_json::from_str(include_str!("../patches/quest_log/patch.json")).unwrap()
 });
 static JAPANESE: Lazy<PatchJSON> = Lazy::new(|| {
     serde_json::from_str(include_str!("../patches/dmw_2003_japanese/patch.json")).unwrap()
@@ -174,6 +180,8 @@ pub fn get_patches(preset: &Preset) -> Vec<(bool, &'static Lazy<PatchJSON>)> {
             &RANDOM_ENCOUNTERS_DISABLE_PATCH,
         ),
         (preset.fast_travel, &FAST_TRAVEL_PATCH),
+        (preset.fast_battle, &FAST_BATTLE_PATCH),
+        (preset.quest_log, &QUEST_LOG_PATCH),
         (preset.japanese, &JAPANESE),
         (preset.dri_unlock, &DRI_UNLOCK),
         (preset.ap_sepik_mask, &AP_SEPIK_MASK),
@@ -244,6 +252,8 @@ pub fn patch() -> Element {
                                         .context("Failed file name get")?
                                         .to_str()
                                         .context("Failed to_str conversion")?;
+                                    let (sector_offsets, file_sizes) =
+                                        mkpsxiso::read_sector_table(rom_name).await?;
                                     for (cond, patch) in get_patches(&preset) {
                                         if cond {
                                             update_count!(count, max_count, randomizing_state);
@@ -253,6 +263,8 @@ pub fn patch() -> Element {
                                     update_count!(count, max_count, randomizing_state);
                                     let filename = args.filename.unwrap_or("default".to_string());
                                     create_dir_all(format!("patched/{}/{}", rom_name, filename))
+                                        .await?;
+                                    mkpsxiso::fix_lba(rom_name, &sector_offsets, &file_sizes)
                                         .await?;
                                     mkpsxiso::build(&rom_name, filename).await?;
                                     update_count!(count, max_count, randomizing_state);
