@@ -490,6 +490,18 @@ fn app() -> Element {
                             },
                         }
                     }
+                    div { class: "left",
+                        checkbox::checkbox {
+                            label: "Archipelago Staff Pass",
+                            tooltip: "Staff Pass Unlock Behavior For Archipelago",
+                            id: "ap_staff_pass_checkbox",
+                            checked: preset.ap_staff_pass,
+                            disabled: false,
+                            onchange: move |x: bool| {
+                                preset_state.write().ap_staff_pass = x;
+                            },
+                        }
+                    }
                 }
             }
             div { class: "column",

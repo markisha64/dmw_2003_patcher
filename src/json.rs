@@ -25,6 +25,7 @@ pub struct Preset {
     pub dri_unlock: bool,
     pub ap_sepik_mask: bool,
     pub ap_keith: bool,
+    pub ap_staff_pass: bool,
     pub name: String,
 }
 
@@ -54,6 +55,7 @@ impl Default for Preset {
             dri_unlock: false,
             ap_sepik_mask: false,
             ap_keith: false,
+            ap_staff_pass: false,
             name: "default".to_string(),
         }
     }
@@ -114,6 +116,7 @@ impl Preset {
             dri_unlock: false,
             ap_sepik_mask: false,
             ap_keith: false,
+            ap_staff_pass: false,
             name: "ironmon".to_string(),
         }
     }
@@ -144,6 +147,7 @@ impl Preset {
             dri_unlock: true,
             ap_sepik_mask: true,
             ap_keith: true,
+            ap_staff_pass: true,
             name: "archipelago".to_string(),
         }
     }

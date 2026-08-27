@@ -67,3 +67,6 @@
 [submodule "patches/dmw_2003_ap_keith"]
 	path = patches/dmw_2003_ap_keith
 	url = https://github.com/markisha64/dmw_2003_ap_keith
+[submodule "patches/dmw_2003_ap_staff_pass"]
+	path = patches/dmw_2003_ap_staff_pass
+	url = https://github.com/markisha64/dmw_2003_ap_staff_pass
