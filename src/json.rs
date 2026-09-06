@@ -26,6 +26,7 @@ pub struct Preset {
     pub ap_sepik_mask: bool,
     pub ap_keith: bool,
     pub ap_staff_pass: bool,
+    pub ap_asuka_dungeons: bool,
     pub name: String,
 }
 
@@ -56,6 +57,7 @@ impl Default for Preset {
             ap_sepik_mask: false,
             ap_keith: false,
             ap_staff_pass: false,
+            ap_asuka_dungeons: false,
             name: "default".to_string(),
         }
     }
@@ -85,6 +87,10 @@ impl Preset {
             self.fast_travel,
             self.japanese,
             self.dri_unlock,
+            self.ap_sepik_mask,
+            self.ap_keith,
+            self.ap_staff_pass,
+            self.ap_asuka_dungeons,
         ]
         .iter()
         .filter(|&&b| b)
@@ -117,6 +123,7 @@ impl Preset {
             ap_sepik_mask: false,
             ap_keith: false,
             ap_staff_pass: false,
+            ap_asuka_dungeons: false,
             name: "ironmon".to_string(),
         }
     }
@@ -148,6 +155,7 @@ impl Preset {
             ap_sepik_mask: true,
             ap_keith: true,
             ap_staff_pass: true,
+            ap_asuka_dungeons: true,
             name: "archipelago".to_string(),
         }
     }

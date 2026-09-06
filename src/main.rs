@@ -502,6 +502,18 @@ fn app() -> Element {
                             },
                         }
                     }
+                    div { class: "left",
+                        checkbox::checkbox {
+                            label: "Archipelago Asuka Dungeons",
+                            tooltip: "Asuka Dungeons Fix For Archipelago",
+                            id: "ap_asuka_dungeons_checkbox",
+                            checked: preset.ap_asuka_dungeons,
+                            disabled: false,
+                            onchange: move |x: bool| {
+                                preset_state.write().ap_asuka_dungeons = x;
+                            },
+                        }
+                    }
                 }
             }
             div { class: "column",
